@@ -1,0 +1,1010 @@
+---
+import { Image } from 'astro:assets';
+import photo from '../assets/AM.png';
+
+// Ang listahan sang projects. Diri lang i-edit kung gusto mo magdugang or mag-ilis.
+const projects = [
+  { title: 'Trust Encompass', tag: 'Website rebuild', url: 'https://www.trustencompass.com/', color: '#6B1F2E' },
+  { title: 'Encompass Group', tag: 'Rebuild and content', url: 'https://encompass-group.com/', color: '#1F6F6B' },
+  { title: 'Consult Encompass', tag: 'Rebuild and content', url: 'https://consultencompass.com/', color: '#8A330A' },
+  { title: 'Lead Finder', tag: 'Prospecting app', url: '#work', color: '#3A1520' },
+  { title: 'Gillis Insurance', tag: 'Partner landing page', url: 'https://encompass-group.com/gillis/', color: '#4A1622' },
+  { title: 'Optical practices', tag: 'Lead-gen landing page', url: 'https://optical.consultencompass.com/', color: '#174F4C' },
+];
+
+const ringText = 'ADONIS MEDROCILLO · WEB DEVELOPER · LANDING PAGES · WEBSITES ·';
+---
+
+<!-- 1) Blob: nagasunod halin sa hero, dayon malupok -->
+<div class="blob" aria-hidden="true">
+  <div class="blob-inner"></div>
+</div>
+
+<!-- 2) Planet: halin sa carousel, nagakadto sa About -->
+<div class="planet" aria-hidden="true">
+  <div class="ring-wrap back">
+    <div class="ring-half">
+      <div class="ring-3d">
+        <svg viewBox="0 0 200 200">
+          <defs>
+            <path id="ringPath" d="M 12,100 A 88,88 0 1,0 188,100 A 88,88 0 1,0 12,100" />
+          </defs>
+          <text><textPath href="#ringPath" textLength="550" lengthAdjust="spacing">{ringText}</textPath></text>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <div class="sphere">
+    <div class="photo">
+      <Image src={photo} alt="" widths={[360, 720]} sizes="(max-width: 800px) 70vw, 340px" />
+    </div>
+    <div class="shade"></div>
+  </div>
+
+  <div class="ring-wrap front">
+    <div class="ring-half">
+      <div class="ring-3d">
+        <svg viewBox="0 0 200 200">
+          <text><textPath href="#ringPath" textLength="550" lengthAdjust="spacing">{ringText}</textPath></text>
+        </svg>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 3) Chapter indicator (desktop lang) -->
+<nav class="chapters" aria-label="Story chapters">
+  <a href="#question" data-ch="0"><span>01</span> The question</a>
+  <a href="#work" data-ch="1"><span>02</span> The work</a>
+  <a href="#about" data-ch="2"><span>03</span> The person</a>
+</nav>
+
+<section class="story section-dark" aria-labelledby="work-title">
+  <div id="question" class="q-anchor"></div>
+  <div id="work" class="work-anchor"></div>
+
+  <div class="stage">
+    <canvas class="particles" aria-hidden="true"></canvas>
+
+    <!-- Story text. data-in / data-out = kung san-o magagwa kag madula (0 to 1 sang story) -->
+    <div class="captions">
+      <p class="caption" data-in="0" data-out="0.11">Every customer arrives with a question.</p>
+      <p class="caption" data-in="0.12" data-out="0.21">Most websites make them search for the answer.</p>
+      <p class="caption" data-in="0.29" data-out="0.40">So I start with the questions, then build around them.</p>
+      <p class="caption" data-in="0.72" data-out="0.84">Different businesses. Same approach.</p>
+    </div>
+
+    <!-- Big line: sa likod sang orange planet -->
+    <div class="big-line">
+      <span>Built by someone</span>
+      <span>who’s answered those questions.</span>
+    </div>
+
+    <div class="story-hint" aria-hidden="true">
+      <span class="hint-text">Keep scrolling</span>
+      <span class="hint-line"></span>
+      <svg class="hint-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 19V5" />
+        <path d="M6 11l6-6 6 6" />
+      </svg>
+    </div>
+
+    <div class="reveal">
+      <h2 id="work-title">Selected <em>work</em></h2>
+
+      <div class="carousel" style={`--n: ${projects.length}`}>
+        <div class="ring">
+          {projects.map((p, i) => (
+            <a
+              class="card"
+              href={p.url}
+              target={p.url.startsWith('http') ? '_blank' : undefined}
+              rel="noopener"
+              style={`--i: ${i}; --c: ${p.color}`}
+            >
+              <span class="card-shot" aria-hidden="true"></span>
+              <span class="card-tag">{p.tag}</span>
+              <span class="card-title">{p.title}</span>
+              <span class="card-link">View live ↗</span>
+            </a>
+          ))}
+        </div>
+      </div>
+
+      <div class="controls">
+        <button class="btn glass btn-glass prev" type="button" aria-label="Previous project">←</button>
+        <button class="btn glass btn-glass next" type="button" aria-label="Next project">→</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* ---------- Blob (satin metal) ---------- */
+  .blob {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: var(--size, 500px);
+    height: var(--size, 500px);
+    z-index: 1;
+    pointer-events: none;
+    opacity: 0;
+    will-change: transform, opacity;
+  }
+
+  .blob::after {
+    content: "";
+    position: absolute;
+    inset: -20%;
+    background: radial-gradient(circle, rgba(242, 107, 31, 0.3), transparent 65%);
+    filter: blur(50px);
+    opacity: calc(0.6 + var(--heat, 0) * 0.6);
+    z-index: -1;
+  }
+
+  .blob-inner,
+  .sphere {
+    background:
+      radial-gradient(
+        circle at calc(32% + var(--mx, 0) * 8%) calc(28% + var(--my, 0) * 8%),
+        rgba(255, 244, 232, 0.95) 0%,
+        rgba(255, 214, 176, 0.55) 8%,
+        rgba(255, 170, 110, 0) 26%
+      ),
+      radial-gradient(ellipse at 50% 100%, rgba(255, 190, 140, 0.35), transparent 45%),
+      radial-gradient(circle at 65% 75%, rgba(42, 13, 20, 0.55), transparent 50%),
+      radial-gradient(circle at 40% 35%, #FF9A52 0%, #F26B1F 40%, #C2500F 75%, #8A330A 100%);
+  }
+
+  .blob-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border-radius: 42% 58% 63% 37% / 41% 44% 56% 59%;
+    box-shadow:
+      inset -30px -40px 70px rgba(42, 13, 20, 0.5),
+      inset 20px 25px 45px rgba(255, 225, 195, 0.22),
+      0 50px 100px rgba(0, 0, 0, 0.45);
+    animation: morph 14s ease-in-out infinite;
+  }
+
+  .blob-inner::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: conic-gradient(
+      from 210deg at 50% 50%,
+      transparent 0deg,
+      rgba(255, 255, 255, 0.14) 40deg,
+      transparent 90deg,
+      transparent 220deg,
+      rgba(255, 255, 255, 0.08) 260deg,
+      transparent 300deg
+    );
+  }
+
+  /* ---------- Planet ---------- */
+  .planet {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: var(--psize, 420px);
+    height: var(--psize, 420px);
+    z-index: 4;
+    pointer-events: none;
+    opacity: 0;
+    will-change: transform, opacity;
+  }
+
+  .sphere {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    border-radius: 50%;
+    overflow: hidden;
+    box-shadow: 0 40px 80px rgba(42, 13, 20, 0.35);
+  }
+
+  .photo {
+    position: absolute;
+    inset: 0;
+    opacity: var(--photo, 0);
+  }
+
+  .photo :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+  }
+
+  .shade {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    box-shadow:
+      inset 0 0 0 1px rgba(255, 255, 255, 0.15),
+      inset -20px -30px 60px rgba(42, 13, 20, 0.35);
+  }
+
+  .ring-wrap {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 160%;
+    aspect-ratio: 1;
+    transform: translate(-50%, -50%) rotate(-18deg);
+    opacity: var(--ringo, 0);
+  }
+
+  .ring-wrap.back { z-index: 1; }
+  .ring-wrap.front { z-index: 3; }
+
+  .ring-half {
+    position: absolute;
+    inset: 0;
+    perspective: 1200px;
+  }
+
+  .back .ring-half { clip-path: inset(0 0 50% 0); }
+  .front .ring-half { clip-path: inset(50% 0 0 0); }
+
+  .ring-3d {
+    width: 100%;
+    height: 100%;
+    transform: rotateX(62deg) rotateZ(var(--spin, 0deg));
+  }
+
+  .ring-3d svg {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+
+  .ring-3d text {
+    font-family: var(--font-body);
+    font-weight: 700;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    fill: var(--burgundy);
+  }
+
+  .back text {
+    fill-opacity: 0.45;
+  }
+
+  /* ---------- Chapter indicator ---------- */
+  .chapters {
+    position: fixed;
+    right: 1.25rem;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 45;
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    padding: 0.5rem;
+    border-radius: 18px;
+    background: rgba(42, 13, 20, 0.55);
+    -webkit-backdrop-filter: blur(16px) saturate(160%);
+    backdrop-filter: blur(16px) saturate(160%);
+    border: 1px solid rgba(246, 241, 234, 0.18);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.4s ease;
+  }
+
+  .chapters.show {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .chapters a {
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+    padding: 0.4rem 0.7rem;
+    border-radius: 12px;
+    font-size: 0.8rem;
+    color: var(--on-dark-soft);
+    text-decoration: none;
+    transition: color 0.3s, background 0.3s;
+  }
+
+  .chapters a span {
+    font-size: 0.7rem;
+    font-weight: 700;
+    opacity: 0.7;
+  }
+
+  .chapters a:hover {
+    background: rgba(246, 241, 234, 0.08);
+  }
+
+  .chapters a.active {
+    color: var(--orange);
+  }
+
+  /* ---------- Story section ---------- */
+  .story {
+    position: relative;
+    height: 460vh;
+  }
+
+  .q-anchor {
+    position: absolute;
+    top: 3%;
+  }
+
+  .work-anchor {
+    position: absolute;
+    top: 50%;
+  }
+
+  .stage {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    height: 100vh;
+    height: 100svh;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .particles {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 2;
+  }
+
+  /* ---------- Captions (daw subtitle sa sine) ---------- */
+  .captions {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 9vh;
+    z-index: 4;
+    display: grid;
+    place-items: center;
+    padding: 0 1.25rem;
+    pointer-events: none;
+  }
+
+  .caption {
+    grid-area: 1 / 1;
+    max-width: 32ch;
+    text-align: center;
+    font-family: var(--font-display);
+    font-style: italic;
+    font-weight: 400;
+    font-size: clamp(1.35rem, 2.4vw, 2rem);
+    line-height: 1.25;
+    color: var(--cream);
+    text-shadow: 0 2px 24px rgba(28, 11, 16, 0.85);
+    opacity: var(--o, 0);
+    transform: translateY(calc((1 - var(--o, 0)) * 18px));
+    filter: blur(calc((1 - var(--o, 0)) * 8px));
+    will-change: opacity, transform;
+  }
+
+  .big-line {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: calc(min(100vw, 100vh) * 0.42);
+    padding: 0 1rem;
+    text-align: center;
+    pointer-events: none;
+    opacity: var(--o, 0);
+    filter: blur(calc((1 - var(--o, 0)) * 8px));
+  }
+
+  .big-line span {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 5vw, 4rem);
+    line-height: 1.05;
+    color: var(--cream);
+  }
+
+  .big-line span:last-child {
+    font-style: italic;
+    font-weight: 500;
+    color: var(--orange);
+  }
+
+  /* ---------- Keep scrolling hint ---------- */
+  .story-hint {
+    position: absolute;
+    bottom: 3vh;
+    left: 50%;
+    translate: -50% 0;
+    z-index: 4;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--on-dark-soft);
+    opacity: 0;
+    transition: opacity 0.6s ease;
+    pointer-events: none;
+  }
+
+  .story-hint.show {
+    opacity: 1;
+  }
+
+  .hint-line {
+    width: 1px;
+    height: 32px;
+    background: linear-gradient(var(--orange), transparent);
+    transform-origin: top;
+    animation: drip 1.8s ease-in-out infinite;
+  }
+
+  .hint-icon {
+    display: none;
+    width: 28px;
+    height: 28px;
+    color: var(--orange);
+    animation: nudge 1.6s ease-in-out infinite;
+  }
+
+  /* ---------- Carousel reveal ---------- */
+  .reveal {
+    position: relative;
+    z-index: 3;
+    width: 100%;
+    text-align: center;
+    opacity: var(--reveal, 0);
+    transform:
+      translateY(calc((1 - var(--reveal, 0)) * 40px))
+      scale(calc(0.85 + var(--reveal, 0) * 0.15));
+    pointer-events: none;
+  }
+
+  .reveal.is-active {
+    pointer-events: auto;
+  }
+
+  h2 {
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    margin-bottom: 2.5rem;
+  }
+
+  h2 em {
+    font-style: italic;
+    font-weight: 500;
+    color: var(--orange);
+  }
+
+  .carousel {
+    --card-w: clamp(220px, 26vw, 300px);
+    --card-h: calc(var(--card-w) * 1.25);
+    height: calc(var(--card-h) + 40px);
+    perspective: 1400px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    touch-action: pan-y;
+    cursor: grab;
+  }
+
+  .ring {
+    position: relative;
+    width: var(--card-w);
+    height: var(--card-h);
+    transform-style: preserve-3d;
+    transform:
+      translateZ(calc(var(--radius, 400px) * var(--fold, 1) * -1))
+      rotateY(var(--rot, 0deg));
+  }
+
+  .card {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 1.25rem;
+    border-radius: 20px;
+    text-align: left;
+    text-decoration: none;
+    color: var(--cream);
+    background: var(--c);
+    border: 1px solid rgba(246, 241, 234, 0.15);
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.35);
+    transform:
+      rotateY(calc(var(--i) * (360deg / var(--n))))
+      translateZ(calc(var(--radius, 400px) * var(--fold, 1)));
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    overflow: hidden;
+  }
+
+  .card:focus-visible {
+    outline: 2px solid var(--orange);
+    outline-offset: 4px;
+  }
+
+  .card-shot {
+    position: absolute;
+    top: 1rem;
+    left: 1rem;
+    right: 1rem;
+    bottom: 45%;
+    border-radius: 12px;
+    background: rgba(246, 241, 234, 0.08);
+    border: 1px solid rgba(246, 241, 234, 0.12);
+  }
+
+  .card-tag {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--orange);
+  }
+
+  .card-title {
+    font-family: var(--font-display);
+    font-size: 1.6rem;
+    line-height: 1.1;
+    margin: 0.35rem 0 0.75rem;
+  }
+
+  .card-link {
+    font-size: 0.9rem;
+    color: var(--on-dark-soft);
+  }
+
+  .controls {
+    display: flex;
+    justify-content: center;
+    gap: 0.75rem;
+    margin-top: 2rem;
+  }
+
+  .controls .btn {
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    font-size: 1.1rem;
+  }
+
+  /* ---------- Animations ---------- */
+  @keyframes morph {
+    0%, 100% { border-radius: 42% 58% 63% 37% / 41% 44% 56% 59%; }
+    33% { border-radius: 63% 37% 41% 59% / 58% 62% 38% 42%; }
+    66% { border-radius: 37% 63% 56% 44% / 49% 37% 63% 51%; }
+  }
+
+  @keyframes drip {
+    0% { transform: scaleY(0); opacity: 1; }
+    50% { transform: scaleY(1); opacity: 1; }
+    100% { transform: scaleY(1); opacity: 0; }
+  }
+
+  @keyframes nudge {
+    0%, 100% { transform: translateY(4px); opacity: 0.6; }
+    50% { transform: translateY(-4px); opacity: 1; }
+  }
+
+  /* ---------- Tablet: wala chapters ---------- */
+  @media (max-width: 1000px) {
+    .chapters {
+      display: none;
+    }
+  }
+
+  /* ---------- Phone ---------- */
+  @media (max-width: 800px) {
+    .carousel {
+      --card-w: 62vw;
+    }
+
+    .ring-wrap {
+      width: 145%;
+    }
+
+    .captions {
+      bottom: calc(env(safe-area-inset-bottom, 0px) + 13svh);
+    }
+
+    .caption {
+      max-width: 22ch;
+      font-size: 1.2rem;
+      filter: none; /* wala blur sa phone para hindi maglag */
+    }
+
+    .big-line {
+      gap: calc(100vw * 0.56);
+      filter: none;
+    }
+
+    .big-line span {
+      font-size: 1.7rem;
+    }
+
+    .story-hint {
+      bottom: calc(env(safe-area-inset-bottom, 0px) + 2vh);
+    }
+
+    .hint-text,
+    .hint-line {
+      display: none;
+    }
+
+    .hint-icon {
+      display: block;
+    }
+  }
+
+  /* ---------- Reduce motion: tanan static ---------- */
+  @media (prefers-reduced-motion: reduce) {
+    .blob,
+    .planet,
+    .particles,
+    .story-hint,
+    .chapters {
+      display: none;
+    }
+
+    .story {
+      height: auto;
+    }
+
+    .stage {
+      position: relative;
+      height: auto;
+      padding: 6rem 1.25rem;
+      flex-direction: column;
+      gap: 2rem;
+    }
+
+    .captions {
+      position: static;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .caption,
+    .big-line {
+      opacity: 1;
+      transform: none;
+      filter: none;
+    }
+
+    .big-line {
+      position: static;
+      order: 3;
+      gap: 0.25rem;
+    }
+
+    .reveal {
+      opacity: 1;
+      transform: none;
+      pointer-events: auto;
+    }
+  }
+</style>
+
+<script>
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Gamit para padasigon ang carousel samtang nagacollapse
+  let spinBoost = 0;
+
+  // ---------- Helpers ----------
+  const clamp = (v: number, min = 0, max = 1) => Math.min(Math.max(v, min), max);
+  const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
+  const easeInOut = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+  const easeOut = (t: number) => 1 - Math.pow(1 - t, 3);
+
+  // ---------- 3D Carousel ----------
+  function setupCarousel() {
+    const carousel = document.querySelector<HTMLElement>('.carousel');
+    const ring = document.querySelector<HTMLElement>('.ring');
+    const prev = document.querySelector<HTMLButtonElement>('.prev');
+    const next = document.querySelector<HTMLButtonElement>('.next');
+    if (!carousel || !ring || !prev || !next) return;
+
+    const cards = ring.querySelectorAll<HTMLElement>('.card');
+    const step = 360 / cards.length;
+    let target = 0;
+    let current = 0;
+    let paused = false;
+    let dragging = false;
+    let dragX = 0;
+    let moved = 0;
+    let last = performance.now();
+
+    const layout = () => {
+      const w = ring.offsetWidth;
+      const radius = Math.round(w / 2 / Math.tan(Math.PI / cards.length)) + 40;
+      ring.style.setProperty('--radius', `${radius}px`);
+    };
+    layout();
+    window.addEventListener('resize', layout);
+
+    prev.addEventListener('click', () => { target = Math.round(current / step) * step + step; });
+    next.addEventListener('click', () => { target = Math.round(current / step) * step - step; });
+
+    carousel.addEventListener('pointerenter', () => { paused = true; });
+    carousel.addEventListener('pointerleave', () => { paused = false; dragging = false; });
+    carousel.addEventListener('focusin', () => { paused = true; });
+    carousel.addEventListener('focusout', () => { paused = false; });
+
+    carousel.addEventListener('pointerdown', (e) => { dragging = true; dragX = e.clientX; moved = 0; });
+    window.addEventListener('pointerup', () => { dragging = false; });
+    carousel.addEventListener('pointermove', (e) => {
+      if (!dragging) return;
+      const dx = e.clientX - dragX;
+      dragX = e.clientX;
+      moved += Math.abs(dx);
+      target += dx * 0.3;
+    });
+    carousel.addEventListener('click', (e) => { if (moved > 6) e.preventDefault(); }, true);
+
+    const tick = (now: number) => {
+      const dt = Math.min((now - last) / 1000, 0.05);
+      last = now;
+      if (!dragging && !reduceMotion && (!paused || spinBoost > 0.01)) {
+        target -= (6 + spinBoost * 520) * dt;
+      }
+      current += (target - current) * 0.08;
+      ring.style.setProperty('--rot', `${current.toFixed(2)}deg`);
+      requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  }
+
+  // ---------- Blob → burst → carousel → planet + story text ----------
+  function setupStory() {
+    const root = document.documentElement;
+    const blob = document.querySelector<HTMLElement>('.blob');
+    const planet = document.querySelector<HTMLElement>('.planet');
+    const hero = document.querySelector<HTMLElement>('.hero');
+    const story = document.querySelector<HTMLElement>('.story');
+    const about = document.querySelector<HTMLElement>('#about');
+    const slot = document.querySelector<HTMLElement>('.planet-slot');
+    const canvas = document.querySelector<HTMLCanvasElement>('.particles');
+    const reveal = document.querySelector<HTMLElement>('.reveal');
+    const ring = document.querySelector<HTMLElement>('.ring');
+    const bigLine = document.querySelector<HTMLElement>('.big-line');
+    const hint = document.querySelector<HTMLElement>('.story-hint');
+    const chapters = document.querySelector<HTMLElement>('.chapters');
+    const ctx = canvas?.getContext('2d');
+    if (
+      !blob || !planet || !hero || !story || !about || !slot || !canvas ||
+      !reveal || !ring || !bigLine || !hint || !chapters || !ctx
+    ) return;
+
+    // Basahon ang timing sang kada caption halin sa data-in / data-out
+    const captions = Array.from(document.querySelectorAll<HTMLElement>('.caption')).map((el) => ({
+      el,
+      a: Number(el.dataset.in),
+      b: Number(el.dataset.out),
+    }));
+    const chapterLinks = Array.from(chapters.querySelectorAll<HTMLElement>('a'));
+
+    let vw = 0;
+    let vh = 0;
+    let small = false;
+    let base = 500;
+    let pBase = 420;
+    let W = 0;
+    let H = 0;
+    let spin = 0;
+    let last = performance.now();
+    let lastScroll = performance.now();
+
+    window.addEventListener('scroll', () => { lastScroll = performance.now(); }, { passive: true });
+
+    // Mouse (desktop lang)
+    let mx = 0, my = 0, tx = 0, ty = 0;
+    if (window.matchMedia('(pointer: fine)').matches) {
+      window.addEventListener('pointermove', (e) => {
+        tx = (e.clientX / window.innerWidth - 0.5) * 2;
+        ty = (e.clientY / window.innerHeight - 0.5) * 2;
+      });
+    }
+
+    const pickColor = () => {
+      const r = Math.random();
+      if (r < 0.07) return '#4FB3AC';
+      if (r < 0.2) return '#F6F1EA';
+      return ['#F26B1F', '#FF9A52', '#C2500F'][Math.floor(Math.random() * 3)];
+    };
+    let particles: {
+      a: number; dist: number; r0: number; size: number;
+      color: string; phase: number; speed: number;
+    }[] = [];
+
+    const sizes = () => {
+      vw = window.innerWidth;
+      vh = window.innerHeight;
+      small = vw <= 800;
+      base = Math.max(small ? vw * 0.9 : Math.min(Math.max(vw * 0.44, 300), 620), Math.min(vw, vh) * 0.75);
+      blob.style.setProperty('--size', `${base}px`);
+      pBase = Math.max(Math.min(vw, vh) * 0.5, 420);
+      planet.style.setProperty('--psize', `${pBase}px`);
+
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      W = canvas.clientWidth;
+      H = canvas.clientHeight;
+      canvas.width = W * dpr;
+      canvas.height = H * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      const count = small ? 110 : 240;
+      particles = Array.from({ length: count }, () => ({
+        a: Math.random() * Math.PI * 2,
+        dist: 0.35 + Math.random() * 0.9,
+        r0: Math.sqrt(Math.random()),
+        size: 1.2 + Math.random() * 3.8,
+        color: pickColor(),
+        phase: Math.random() * Math.PI * 2,
+        speed: 0.4 + Math.random() * 0.8,
+      }));
+    };
+    sizes();
+    window.addEventListener('resize', sizes);
+
+    const tick = (time: number) => {
+      const dt = Math.min((time - last) / 1000, 0.05);
+      last = time;
+      mx += (tx - mx) * 0.06;
+      my += (ty - my) * 0.06;
+
+      const heroRect = hero.getBoundingClientRect();
+      const p1 = clamp(-heroRect.top / heroRect.height);
+      const storyRect = story.getBoundingClientRect();
+      const p2 = clamp(-storyRect.top / (storyRect.height - vh));
+      const aboutRect = about.getBoundingClientRect();
+      const p3 = clamp(1 - aboutRect.top / vh);
+
+      // Mga phase sang story (p2: 0 to 1)
+      const swell = clamp(p2 / 0.22);
+      const burst = clamp((p2 - 0.22) / 0.2);
+      const rvIn = clamp((p2 - 0.4) / 0.16);
+      const cl = clamp((p2 - 0.72) / 0.2);
+      const ecl = easeInOut(cl);
+
+      // ----- Blob -----
+      const startSize = small ? vw * 0.9 : Math.min(Math.max(vw * 0.44, 300), 620);
+      const startX = small ? vw * 0.9 : vw * 1.06 - startSize / 2;
+      const startY = small ? vh * 0.06 + startSize / 2 : vh * 0.5;
+      const midSize = Math.min(vw, vh) * (small ? 0.55 : 0.5);
+      const e1 = easeInOut(p1);
+
+      let x = lerp(startX, vw / 2, e1);
+      let y = lerp(startY, vh / 2, e1);
+      let size = lerp(startSize, midSize, e1);
+      size *= 1 + swell * 0.35;
+      const shake = swell * swell * (small ? 5 : 8);
+      x += Math.sin(time * 0.05) * shake + mx * 30 * (1 - p1);
+      y += Math.cos(time * 0.057) * shake + my * 30 * (1 - p1);
+
+      blob.style.opacity = burst > 0 ? '0' : '1';
+      blob.style.transform = `translate3d(${x - base / 2}px, ${y - base / 2}px, 0) scale(${size / base})`;
+      blob.style.setProperty('--mx', mx.toFixed(3));
+      blob.style.setProperty('--my', my.toFixed(3));
+      blob.style.setProperty('--heat', swell.toFixed(3));
+
+      // ----- Carousel: reveal kag collapse -----
+      reveal.style.setProperty('--reveal', (rvIn * (1 - ecl)).toFixed(3));
+      reveal.classList.toggle('is-active', rvIn > 0.9 && cl < 0.05);
+      ring.style.setProperty('--fold', (1 - ecl * 0.9).toFixed(3));
+      spinBoost = Math.sin(cl * Math.PI);
+
+      // ----- Planet -----
+      const slotRect = slot.getBoundingClientRect();
+      const slotX = slotRect.left + slotRect.width / 2;
+      const slotY = slotRect.top + slotRect.height / 2;
+      const centerSize = Math.min(vw, vh) * (small ? 0.5 : 0.38);
+      const appear = easeOut(cl);
+      const e3 = easeInOut(p3);
+
+      const pSize = lerp(centerSize * (0.25 + 0.75 * appear), slotRect.width, e3);
+      const pX = lerp(vw / 2, slotX, e3);
+      const pY = lerp(vh / 2, slotY, e3);
+
+      planet.style.opacity = appear.toFixed(3);
+      planet.style.transform = `translate3d(${pX - pBase / 2}px, ${pY - pBase / 2}px, 0) scale(${pSize / pBase})`;
+      planet.style.setProperty('--mx', mx.toFixed(3));
+      planet.style.setProperty('--my', my.toFixed(3));
+      planet.style.setProperty('--photo', clamp((p3 - 0.35) / 0.5).toFixed(3));
+      planet.style.setProperty('--ringo', clamp((p3 - 0.15) / 0.5).toFixed(3));
+
+      spin = (spin + dt * (25 + 400 * (1 - e3))) % 360;
+      planet.style.setProperty('--spin', `${spin.toFixed(2)}deg`);
+
+      // ----- Story captions -----
+      const fade = small ? 0.035 : 0.025; // mas lapad sa phone para hindi malaktawan
+      for (const c of captions) {
+        const o = Math.min(clamp((p2 - c.a) / fade), clamp((c.b - p2) / fade));
+        c.el.style.setProperty('--o', o.toFixed(3));
+      }
+
+      // Big line sa likod sang planet: nagagwa sa ulihi sang story, nagadula pag-abot sa About
+      const bigO = clamp((p2 - 0.86) / 0.04) * (1 - clamp(p3 / 0.35));
+      bigLine.style.setProperty('--o', bigO.toFixed(3));
+
+      // ----- Keep scrolling hint: kung nag-untat sang 2 seconds -----
+      const inStory = storyRect.top <= 0 && storyRect.bottom > vh;
+      const browsingCarousel = p2 > 0.45 && p2 < 0.72;
+      hint.classList.toggle('show', inStory && !browsingCarousel && time - lastScroll > 2000);
+
+      // ----- Chapters (desktop) -----
+      const showChapters = p1 > 0.6 && aboutRect.bottom > vh * 0.6;
+      chapters.classList.toggle('show', showChapters);
+      const active = p2 < 0.3 ? 0 : p2 < 0.8 ? 1 : 2;
+      chapterLinks.forEach((link, i) => link.classList.toggle('active', i === active));
+
+      // ----- Progress bar sa nav (phone) -----
+      const endY = about.offsetTop;
+      const progress = clamp(window.scrollY / endY);
+      root.style.setProperty('--story', progress.toFixed(3));
+      root.style.setProperty('--story-on', progress > 0.01 && progress < 0.995 ? '1' : '0');
+
+      // ----- Particles -----
+      if (storyRect.top < vh && storyRect.bottom > 0) {
+        ctx.clearRect(0, 0, W, H);
+
+        if (burst > 0) {
+          const eb = easeOut(burst);
+          const cx = W / 2;
+          const cy = H / 2;
+          const reach = Math.max(W, H) * 0.6;
+          const startR = (midSize * 1.35) / 2;
+
+          if (burst < 0.5) {
+            const r = startR + eb * reach * 0.8;
+            ctx.strokeStyle = `rgba(255, 154, 82, ${(1 - burst * 2) * 0.6})`;
+            ctx.lineWidth = 2 + (1 - burst) * 6;
+            ctx.beginPath();
+            ctx.arc(cx, cy, r, 0, Math.PI * 2);
+            ctx.stroke();
+          }
+
+          const alpha = (1 - rvIn * 0.45) * (1 - cl * 0.6);
+          for (const p of particles) {
+            const d = lerp(startR * p.r0, p.dist * reach, eb) * (1 - ecl * 0.9);
+            const a = p.a + time * 0.00005 * p.speed * eb;
+            const float = eb * 12;
+            const px = cx + Math.cos(a) * d + Math.sin(time * 0.001 * p.speed + p.phase) * float;
+            const py = cy + Math.sin(a) * d + Math.cos(time * 0.0012 * p.speed + p.phase) * float;
+
+            ctx.globalAlpha = alpha;
+            ctx.fillStyle = p.color;
+            ctx.beginPath();
+            ctx.arc(px, py, p.size * (1 - eb * 0.25), 0, Math.PI * 2);
+            ctx.fill();
+          }
+          ctx.globalAlpha = 1;
+        }
+      }
+
+      requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  }
+
+  setupCarousel();
+  if (!reduceMotion) setupStory();
+</script>

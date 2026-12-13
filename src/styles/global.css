@@ -1,12 +1,23 @@
 :root {
-    --blue: #1E4ED8;
-    --blue-dark: #1A3FB0;
-    --green: #16A34A;
-    --bg: #F8FAFC;
-    --white: #FFFFFF;
-    --text: #0F172A;
-    --text-soft: #475569;
-    --radius: 12px;
+    /* Colors */
+    --orange: #F26B1F;
+    --orange-hover: #FF7A2E;
+    --burgundy: #6B1F2E;
+    --ink: #2A0D14;
+    --ink-deep: #1C0B10;
+    --cream: #F6F1EA;
+    --on-dark-soft: #D9C5C9;
+    --text: #2A0D14;
+    --text-soft: #6B4A52;
+    --teal: #1F6F6B;
+    --teal-light: #4FB3AC;
+  
+    /* Fonts: Fraunces for headings, system font (SF Pro on iPhone) for text */
+    --font-display: 'Fraunces Variable', Georgia, 'Times New Roman', serif;
+    --font-body: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  
+    --radius: 14px;
+    --radius-pill: 999px;
   }
   
   * {
@@ -17,22 +28,31 @@
   
   html {
     scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
   }
   
   body {
-    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-    background: var(--bg);
+    font-family: var(--font-body);
+    background: var(--cream);
     color: var(--text);
     line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
   }
   
   h1, h2, h3 {
-    line-height: 1.2;
-    color: var(--text);
+    font-family: var(--font-display);
+    font-weight: 600;
+    line-height: 1.08;
+    letter-spacing: -0.01em;
   }
   
   a {
-    color: var(--blue);
+    color: var(--teal);
+  }
+  
+  img {
+    max-width: 100%;
+    display: block;
   }
   
   .container {
@@ -42,28 +62,78 @@
     padding: 0 1.25rem;
   }
   
+  /* Section themes (hybrid) */
+  .section-dark {
+    background: var(--ink);
+    color: var(--cream);
+  }
+  
+  .section-dark h1,
+  .section-dark h2,
+  .section-dark h3 {
+    color: var(--cream);
+  }
+  
+  .section-light {
+    background: var(--cream);
+    color: var(--text);
+  }
+  
+  /* Buttons */
   .btn {
-    display: inline-block;
-    padding: 0.8rem 1.5rem;
-    border-radius: var(--radius);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.85rem 1.5rem;
+    border-radius: var(--radius-pill);
+    font-family: var(--font-body);
+    font-size: 1rem;
     font-weight: 600;
     text-decoration: none;
-    background: var(--blue);
-    color: var(--white);
-    transition: background 0.2s;
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: transform 0.2s ease, background 0.2s ease;
   }
   
-  .btn:hover {
-    background: var(--blue-dark);
+  .btn:active {
+    transform: scale(0.97);
   }
   
-  .btn-outline {
-    background: transparent;
-    color: var(--blue);
-    border: 2px solid var(--blue);
+  .btn:focus-visible {
+    outline: 2px solid var(--orange);
+    outline-offset: 3px;
   }
   
-  .btn-outline:hover {
-    background: var(--blue);
-    color: var(--white);
+  .btn-primary {
+    background: var(--orange);
+    color: var(--ink);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 8px 24px rgba(242, 107, 31, 0.25);
+  }
+  
+  .btn-primary:hover {
+    background: var(--orange-hover);
+  }
+  
+  /* iPhone-style glass */
+  .glass {
+    background: rgba(246, 241, 234, 0.1);
+    -webkit-backdrop-filter: blur(16px) saturate(160%);
+    backdrop-filter: blur(16px) saturate(160%);
+    border: 1px solid rgba(246, 241, 234, 0.22);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  }
+  
+  .btn-glass {
+    color: var(--cream);
+  }
+  
+  .btn-glass:hover {
+    background: rgba(246, 241, 234, 0.18);
+  }
+  
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
   }

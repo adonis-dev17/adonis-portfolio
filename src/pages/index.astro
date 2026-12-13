@@ -1,5 +1,11 @@
 ---
+import '@fontsource-variable/fraunces';
+import '@fontsource-variable/fraunces/wght-italic.css';
 import '../styles/global.css';
+import Nav from '../components/Nav.astro';
+import Hero from '../components/Hero.astro';
+import WorkStory from '../components/WorkStory.astro';
+import About from '../components/About.astro';
 ---
 
 <html lang="en">
@@ -7,17 +13,26 @@ import '../styles/global.css';
 		<meta charset="utf-8" />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+		<meta name="theme-color" content="#2A0D14" />
 		<meta name="generator" content={Astro.generator} />
-		<meta name="description" content="Adonis Medrocillo is a Philippines-based web developer building fast, modern websites and landing pages for agencies and small businesses." />
+		<meta name="description" content="Adonis Medrocillo is a web developer in the Philippines who builds websites around the questions real customers ask, for US agencies and small businesses." />
 		<title>Adonis Medrocillo | Web Developer</title>
 	</head>
 	<body>
-		<main class="container">
-			<h1>Adonis Medrocillo</h1>
-			<p>Web developer. Test page.</p>
-			<a href="#" class="btn">Contact Me</a>
-			<a href="#" class="btn btn-outline">View My Work</a>
+		<Nav />
+		<main>
+			<Hero />
+			<WorkStory />
+			<About />
+
+			<!-- Temporary: Contact section -->
+			<section id="contact" class="section-dark" style="min-height: 60vh;">
+				<div class="container" style="padding-top: 5rem;">
+					<h2>Contact</h2>
+					<p style="color: var(--on-dark-soft);">Temporary section. Next naton himuon.</p>
+				</div>
+			</section>
 		</main>
 	</body>
 </html>

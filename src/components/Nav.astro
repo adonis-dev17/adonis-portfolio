@@ -1,0 +1,112 @@
+---
+// Glass navigation bar sa ibabaw + story progress bar (phone lang)
+---
+
+<header class="nav-wrap">
+  <nav class="nav glass" aria-label="Main">
+    <a href="#top" class="brand">Adonis Medrocillo</a>
+    <ul class="links">
+      <li><a href="#work">Work</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact" class="nav-cta">Contact</a></li>
+    </ul>
+  </nav>
+  <div class="progress" aria-hidden="true"><span></span></div>
+</header>
+
+<style>
+  .nav-wrap {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 50;
+    padding: max(0.75rem, env(safe-area-inset-top)) 1rem 0;
+    pointer-events: none;
+  }
+
+  .nav {
+    pointer-events: auto;
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.5rem 0.5rem 0.5rem 1.25rem;
+    border-radius: 999px;
+    background: rgba(42, 13, 20, 0.55);
+  }
+
+  .brand {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 1.05rem;
+    color: var(--cream);
+    text-decoration: none;
+  }
+
+  .links {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    list-style: none;
+  }
+
+  .links a {
+    color: var(--cream);
+    text-decoration: none;
+    font-size: 0.9rem;
+    padding: 0.5rem 0.9rem;
+    border-radius: 999px;
+    transition: background 0.2s;
+  }
+
+  .links a:hover {
+    background: rgba(246, 241, 234, 0.12);
+  }
+
+  .links .nav-cta {
+    background: var(--orange);
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .links .nav-cta:hover {
+    background: var(--orange-hover);
+  }
+
+  /* Story progress bar: phone lang */
+  .progress {
+    display: none;
+  }
+
+  @media (max-width: 600px) {
+    .links li:not(:last-child) {
+      display: none;
+    }
+
+    .brand {
+      font-size: 0.95rem;
+    }
+
+    .progress {
+      display: block;
+      max-width: 1100px;
+      height: 2px;
+      margin: 0.45rem 1.5rem 0;
+      border-radius: 2px;
+      background: rgba(246, 241, 234, 0.15);
+      overflow: hidden;
+      opacity: var(--story-on, 0);
+      transition: opacity 0.4s ease;
+    }
+
+    .progress span {
+      display: block;
+      height: 100%;
+      background: var(--orange);
+      transform-origin: left;
+      transform: scaleX(var(--story, 0));
+    }
+  }
+</style>
