@@ -398,16 +398,25 @@ const ringText = 'ADONIS MEDROCILLO · WEB DEVELOPER · LANDING PAGES · WEBSITE
     position: absolute;
     inset: 0;
     z-index: 1;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: calc(min(100vw, 100vh) * 0.42);
-    padding: 0 1rem;
     text-align: center;
     pointer-events: none;
     opacity: var(--o, 0);
     filter: blur(calc((1 - var(--o, 0)) * 8px));
+  }
+
+  /* Ang lines nagabase sa kadako sang planet (--gap halin sa JavaScript) */
+  .big-line span {
+    position: absolute;
+    left: 1rem;
+    right: 1rem;
+  }
+
+  .big-line span:first-child {
+    bottom: calc(50% + var(--gap, 320px) / 2);
+  }
+
+  .big-line span:last-child {
+    top: calc(50% + var(--gap, 320px) / 2);
   }
 
   .big-line span {
@@ -692,7 +701,11 @@ const ringText = 'ADONIS MEDROCILLO · WEB DEVELOPER · LANDING PAGES · WEBSITE
     .big-line {
       position: static;
       order: 3;
-      gap: 0.25rem;
+    }
+
+    .big-line span {
+      position: static;
+      display: block;
     }
 
     .reveal {
@@ -788,10 +801,11 @@ const ringText = 'ADONIS MEDROCILLO · WEB DEVELOPER · LANDING PAGES · WEBSITE
     const bigLine = document.querySelector<HTMLElement>('.big-line');
     const hint = document.querySelector<HTMLElement>('.story-hint');
     const chapters = document.querySelector<HTMLElement>('.chapters');
+    const stage = document.querySelector<HTMLElement>('.stage');
     const ctx = canvas?.getContext('2d');
     if (
       !blob || !planet || !hero || !story || !about || !slot || !canvas ||
-      !reveal || !ring || !bigLine || !hint || !chapters || !ctx
+      !reveal || !ring || !bigLine || !hint || !chapters || !stage || !ctx
     ) return;
 
     // Basahon ang timing sang kada caption halin sa data-in / data-out
@@ -878,6 +892,10 @@ const ringText = 'ADONIS MEDROCILLO · WEB DEVELOPER · LANDING PAGES · WEBSITE
       const aboutRect = about.getBoundingClientRect();
       const p3 = clamp(1 - aboutRect.top / vh);
 
+      // Center sang stage (husto sa iPhone bisan nagabag-o ang browser bar)
+      const stageRect = stage.getBoundingClientRect();
+      const cy0 = stageRect.top + stageRect.height / 2;
+
       // Mga phase sang story (p2: 0 to 1)
       const swell = clamp(p2 / 0.22);
       const burst = clamp((p2 - 0.22) / 0.2);
@@ -893,7 +911,7 @@ const ringText = 'ADONIS MEDROCILLO · WEB DEVELOPER · LANDING PAGES · WEBSITE
       const e1 = easeInOut(p1);
 
       let x = lerp(startX, vw / 2, e1);
-      let y = lerp(startY, vh / 2, e1);
+      let y = lerp(startY, cy0, e1);
       let size = lerp(startSize, midSize, e1);
       size *= 1 + swell * 0.35;
       const shake = swell * swell * (small ? 5 : 8);
@@ -922,7 +940,7 @@ const ringText = 'ADONIS MEDROCILLO · WEB DEVELOPER · LANDING PAGES · WEBSITE
 
       const pSize = lerp(centerSize * (0.25 + 0.75 * appear), slotRect.width, e3);
       const pX = lerp(vw / 2, slotX, e3);
-      const pY = lerp(vh / 2, slotY, e3);
+      const pY = lerp(cy0, slotY, e3);
 
       planet.style.opacity = appear.toFixed(3);
       planet.style.transform = `translate3d(${pX - pBase / 2}px, ${pY - pBase / 2}px, 0) scale(${pSize / pBase})`;
