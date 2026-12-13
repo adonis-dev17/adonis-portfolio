@@ -786,7 +786,7 @@ const ringText = 'ADONIS MEDROCILLO · WEB DEVELOPER · LANDING PAGES · WEBSITE
     requestAnimationFrame(tick);
   }
 
-  // ---------- Blob → burst → carousel → planet + story text ----------
+  // ---------- Blob → explosion → carousel → planet + story text ----------
   function setupStory() {
     const root = document.documentElement;
     const blob = document.querySelector<HTMLElement>('.blob');
@@ -808,13 +808,18 @@ const ringText = 'ADONIS MEDROCILLO · WEB DEVELOPER · LANDING PAGES · WEBSITE
       !reveal || !ring || !bigLine || !hint || !chapters || !stage || !ctx
     ) return;
 
-    // Basahon ang timing sang kada caption halin sa data-in / data-out
     const captions = Array.from(document.querySelectorAll<HTMLElement>('.caption')).map((el) => ({
       el,
       a: Number(el.dataset.in),
       b: Number(el.dataset.out),
     }));
     const chapterLinks = Array.from(chapters.querySelectorAll<HTMLElement>('a'));
+
+    // ----- Explosion settings -----
+    const BURST_AT = 0.24;     // diin sa story (0-1) malupok
+    const BURST_TIME = 1.4;    // seconds sang explosion
+    const IMPLODE_TIME = 0.9;  // seconds pabalik kung mag-scroll up
+    let bt = 0;                // 0 = blob pa, 1 = tapos na malupok
 
     let vw = 0;
     let vh = 0;
@@ -823,6 +828,8 @@ const ringText = 'ADONIS MEDROCILLO · WEB DEVELOPER · LANDING PAGES · WEBSITE
     let pBase = 420;
     let W = 0;
     let H = 0;
+    let reach = 0;
+    let startR = 0;
     let spin = 0;
     let last = performance.now();
     let lastScroll = performance.now();
@@ -844,10 +851,15 @@ const ringText = 'ADONIS MEDROCILLO · WEB DEVELOPER · LANDING PAGES · WEBSITE
       if (r < 0.2) return '#F6F1EA';
       return ['#F26B1F', '#FF9A52', '#C2500F'][Math.floor(Math.random() * 3)];
     };
-    let particles: {
-      a: number; dist: number; r0: number; size: number;
+
+    type Particle = {
+      a: number; r0: number; k: number; v: number; size: number;
       color: string; phase: number; speed: number;
-    }[] = [];
+    };
+    let particles: Particle[] = [];
+
+    // Layo sang particle sa center sa oras nga t (may drag, daw tuod nga physics)
+    const distAt = (p: Particle, t: number) => p.r0 + (p.v / p.k) * (1 - Math.exp(-p.k * t));
 
     const sizes = () => {
       vw = window.innerWidth;
@@ -865,16 +877,25 @@ const ringText = 'ADONIS MEDROCILLO · WEB DEVELOPER · LANDING PAGES · WEBSITE
       canvas.height = H * dpr;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-      const count = small ? 110 : 240;
-      particles = Array.from({ length: count }, () => ({
-        a: Math.random() * Math.PI * 2,
-        dist: 0.35 + Math.random() * 0.9,
-        r0: Math.sqrt(Math.random()),
-        size: 1.2 + Math.random() * 3.8,
-        color: pickColor(),
-        phase: Math.random() * Math.PI * 2,
-        speed: 0.4 + Math.random() * 0.8,
-      }));
+      reach = Math.max(W, H) * 0.6;
+      const midSize = Math.min(vw, vh) * (small ? 0.55 : 0.5);
+      startR = (midSize * 1.35) / 2;
+
+      const count = small ? 120 : 260;
+      particles = Array.from({ length: count }, () => {
+        const k = 2.2 + Math.random() * 2.8;                                  // drag: lain-lain kada isa
+        const r0 = Math.sqrt(Math.random()) * startR;                         // sugod sa sulod sang blob
+        const fd = reach * (0.2 + Math.pow(Math.random(), 0.7) * 1.05);       // diin sila mag-untat
+        const v = ((fd - r0) * k) / (1 - Math.exp(-k * BURST_TIME));          // bilis sa sugod
+        return {
+          a: Math.random() * Math.PI * 2,
+          r0, k, v,
+          size: 1 + Math.random() * 3.6,
+          color: pickColor(),
+          phase: Math.random() * Math.PI * 2,
+          speed: 0.4 + Math.random() * 0.8,
+        };
+      });
     };
     sizes();
     window.addEventListener('resize', sizes);
@@ -897,11 +918,19 @@ const ringText = 'ADONIS MEDROCILLO · WEB DEVELOPER · LANDING PAGES · WEBSITE
       const cy0 = stageRect.top + stageRect.height / 2;
 
       // Mga phase sang story (p2: 0 to 1)
-      const swell = clamp(p2 / 0.22);
-      const burst = clamp((p2 - 0.22) / 0.2);
-      const rvIn = clamp((p2 - 0.4) / 0.16);
-      const cl = clamp((p2 - 0.72) / 0.2);
+      const swell = clamp(p2 / 0.22);             // nagahabok
+      const ant = clamp((p2 - 0.17) / 0.07);      // anticipation antes mag-pop
+      const rvIn = clamp((p2 - 0.4) / 0.16);      // carousel nagagwa
+      const cl = clamp((p2 - 0.72) / 0.2);        // carousel → planet
       const ecl = easeInOut(cl);
+
+      // ----- Explosion: scroll ang trigger, pero kaugalingon ang timing -----
+      if (p2 >= BURST_AT) {
+        bt = Math.min(1, bt + dt / BURST_TIME);
+      } else {
+        bt = Math.max(0, bt - dt / IMPLODE_TIME);
+      }
+      const tSec = bt * BURST_TIME;
 
       // ----- Blob -----
       // Phone: mas gamay kag naka-tuo nga ibabaw, para hindi matupang sa text
@@ -915,15 +944,16 @@ const ringText = 'ADONIS MEDROCILLO · WEB DEVELOPER · LANDING PAGES · WEBSITE
       let y = lerp(startY, cy0, e1);
       let size = lerp(startSize, midSize, e1);
       size *= 1 + swell * 0.35;
-      const shake = swell * swell * (small ? 5 : 8);
+      size *= 1 - ant * 0.1; // nagaliit gamay antes mag-pop
+      const shake = (swell * swell * 0.6 + ant * 1.4) * (small ? 5 : 8);
       x += Math.sin(time * 0.05) * shake + mx * 30 * (1 - p1);
       y += Math.cos(time * 0.057) * shake + my * 30 * (1 - p1);
 
-      blob.style.opacity = burst > 0 ? '0' : '1';
+      blob.style.opacity = bt > 0.02 ? '0' : '1';
       blob.style.transform = `translate3d(${x - base / 2}px, ${y - base / 2}px, 0) scale(${size / base})`;
       blob.style.setProperty('--mx', mx.toFixed(3));
       blob.style.setProperty('--my', my.toFixed(3));
-      blob.style.setProperty('--heat', swell.toFixed(3));
+      blob.style.setProperty('--heat', Math.max(swell, ant).toFixed(3));
 
       // ----- Carousel: reveal kag collapse -----
       reveal.style.setProperty('--reveal', (rvIn * (1 - ecl)).toFixed(3));
@@ -954,20 +984,21 @@ const ringText = 'ADONIS MEDROCILLO · WEB DEVELOPER · LANDING PAGES · WEBSITE
       planet.style.setProperty('--spin', `${spin.toFixed(2)}deg`);
 
       // ----- Story captions -----
-      const fade = small ? 0.035 : 0.025; // mas lapad sa phone para hindi malaktawan
+      const fade = small ? 0.035 : 0.025;
       for (const c of captions) {
         const o = Math.min(clamp((p2 - c.a) / fade), clamp((c.b - p2) / fade));
         c.el.style.setProperty('--o', o.toFixed(3));
       }
 
-      // Big line sa likod sang planet: nagagwa sa ulihi sang story, nagadula pag-abot sa About
       const bigO = clamp((p2 - 0.86) / 0.04) * (1 - clamp(p3 / 0.35));
       bigLine.style.setProperty('--o', bigO.toFixed(3));
+      bigLine.style.setProperty('--gap', `${(pSize + 32).toFixed(0)}px`);
 
-      // ----- Keep scrolling hint: kung nag-untat sang 2 seconds -----
+      // ----- Keep scrolling hint: hindi makita samtang nagalupok -----
       const inStory = storyRect.top <= 0 && storyRect.bottom > vh;
       const browsingCarousel = p2 > 0.45 && p2 < 0.72;
-      hint.classList.toggle('show', inStory && !browsingCarousel && time - lastScroll > 2000);
+      const bursting = (p2 > 0.15 && p2 < 0.42) || (bt > 0 && bt < 1);
+      hint.classList.toggle('show', inStory && !browsingCarousel && !bursting && time - lastScroll > 2000);
 
       // ----- Chapters (desktop) -----
       const showChapters = p1 > 0.6 && p3 < 0.5;
@@ -981,38 +1012,76 @@ const ringText = 'ADONIS MEDROCILLO · WEB DEVELOPER · LANDING PAGES · WEBSITE
       root.style.setProperty('--story', progress.toFixed(3));
       root.style.setProperty('--story-on', progress > 0.01 && progress < 0.995 ? '1' : '0');
 
-      // ----- Particles -----
+      // ----- Draw explosion -----
       if (storyRect.top < vh && storyRect.bottom > 0) {
         ctx.clearRect(0, 0, W, H);
 
-        if (burst > 0) {
-          const eb = easeOut(burst);
+        if (bt > 0) {
           const cx = W / 2;
           const cy = H / 2;
-          const reach = Math.max(W, H) * 0.6;
-          const startR = (midSize * 1.35) / 2;
 
-          if (burst < 0.5) {
-            const r = startR + eb * reach * 0.8;
-            ctx.strokeStyle = `rgba(255, 154, 82, ${(1 - burst * 2) * 0.6})`;
-            ctx.lineWidth = 2 + (1 - burst) * 6;
+          // 1) Flash sa center: bright, dayon dasig madula
+          const flash = clamp(bt / 0.04) * (1 - clamp(bt / 0.3));
+          if (flash > 0) {
+            const fr = startR * (1 + bt * 4);
+            const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, fr);
+            g.addColorStop(0, `rgba(255, 244, 230, ${flash})`);
+            g.addColorStop(0.35, `rgba(255, 154, 82, ${flash * 0.6})`);
+            g.addColorStop(1, 'rgba(242, 107, 31, 0)');
+            ctx.fillStyle = g;
+            ctx.beginPath();
+            ctx.arc(cx, cy, fr, 0, Math.PI * 2);
+            ctx.fill();
+          }
+
+          // 2) Shockwave: nipis kag soft, madula sa una nga 35%
+          const sw = 1 - clamp(bt / 0.35);
+          if (sw > 0) {
+            const r = startR + easeOut(clamp(bt / 0.35)) * reach * 0.9;
+            ctx.strokeStyle = `rgba(255, 190, 140, ${sw * 0.12})`;
+            ctx.lineWidth = small ? 10 : 16;
+            ctx.beginPath();
+            ctx.arc(cx, cy, r, 0, Math.PI * 2);
+            ctx.stroke();
+            ctx.strokeStyle = `rgba(255, 220, 190, ${sw * 0.35})`;
+            ctx.lineWidth = 1.2;
             ctx.beginPath();
             ctx.arc(cx, cy, r, 0, Math.PI * 2);
             ctx.stroke();
           }
 
+          // 3) Particles nga may physics kag streaks
+          const settle = clamp((bt - 0.6) / 0.4);   // pagkatapos, nagalutaw
+          const trail = 1 - clamp(bt / 0.35);       // streaks sa una lang
+          const pull = 1 - ecl * 0.9;               // nagabalik sa center pag-collapse
           const alpha = (1 - rvIn * 0.45) * (1 - cl * 0.6);
-          for (const p of particles) {
-            const d = lerp(startR * p.r0, p.dist * reach, eb) * (1 - ecl * 0.9);
-            const a = p.a + time * 0.00005 * p.speed * eb;
-            const float = eb * 12;
-            const px = cx + Math.cos(a) * d + Math.sin(time * 0.001 * p.speed + p.phase) * float;
-            const py = cy + Math.sin(a) * d + Math.cos(time * 0.0012 * p.speed + p.phase) * float;
+          const fadeIn = clamp(bt / 0.05);
+          ctx.lineCap = 'round';
 
-            ctx.globalAlpha = alpha;
+          for (const p of particles) {
+            const d = distAt(p, tSec) * pull;
+            const a = p.a + time * 0.00004 * p.speed * settle;
+            const fx = Math.sin(time * 0.001 * p.speed + p.phase) * 12 * settle;
+            const fy = Math.cos(time * 0.0012 * p.speed + p.phase) * 12 * settle;
+            const px = cx + Math.cos(a) * d + fx;
+            const py = cy + Math.sin(a) * d + fy;
+
             ctx.fillStyle = p.color;
+            ctx.strokeStyle = p.color;
+
+            if (trail > 0.05) {
+              const dPrev = distAt(p, Math.max(0, tSec - 0.07)) * pull;
+              ctx.globalAlpha = alpha * fadeIn * trail;
+              ctx.lineWidth = p.size * 1.6;
+              ctx.beginPath();
+              ctx.moveTo(cx + Math.cos(a) * dPrev, cy + Math.sin(a) * dPrev);
+              ctx.lineTo(px, py);
+              ctx.stroke();
+            }
+
+            ctx.globalAlpha = alpha * fadeIn;
             ctx.beginPath();
-            ctx.arc(px, py, p.size * (1 - eb * 0.25), 0, Math.PI * 2);
+            ctx.arc(px, py, p.size * (1 - bt * 0.2), 0, Math.PI * 2);
             ctx.fill();
           }
           ctx.globalAlpha = 1;
