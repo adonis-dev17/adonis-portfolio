@@ -61,11 +61,12 @@ const ringText = 'ADONIS MEDROCILLO · WEB DEVELOPER · LANDING PAGES · WEBSITE
   </div>
 </div>
 
-<!-- 3) Chapter indicator (desktop lang) -->
+<!-- 3) Chapter indicator (desktop lang): orbit line nga may 3 ka dots -->
 <nav class="chapters" aria-label="Story chapters">
-  <a href="#question" data-ch="0"><span>01</span> The question</a>
-  <a href="#work" data-ch="1"><span>02</span> The work</a>
-  <a href="#about" data-ch="2"><span>03</span> The person</a>
+  <span class="orbit-line" aria-hidden="true"><span class="orbit-fill"></span></span>
+  <a href="#question" data-ch="0"><span class="dot"></span><span class="label">The question</span></a>
+  <a href="#work" data-ch="1"><span class="dot"></span><span class="label">The work</span></a>
+  <a href="#about" data-ch="2"><span class="dot"></span><span class="label">The person</span></a>
 </nav>
 
 <section class="story section-dark" aria-labelledby="work-title">
@@ -286,25 +287,20 @@ const ringText = 'ADONIS MEDROCILLO · WEB DEVELOPER · LANDING PAGES · WEBSITE
     fill-opacity: 0.45;
   }
 
-  /* ---------- Chapter indicator ---------- */
+  /* ---------- Chapter indicator (orbit line) ---------- */
   .chapters {
     position: fixed;
-    right: 1.25rem;
+    right: 2rem;
     top: 50%;
     transform: translateY(-50%);
     z-index: 45;
     display: flex;
     flex-direction: column;
-    gap: 0.15rem;
-    padding: 0.5rem;
-    border-radius: 18px;
-    background: rgba(42, 13, 20, 0.55);
-    -webkit-backdrop-filter: blur(16px) saturate(160%);
-    backdrop-filter: blur(16px) saturate(160%);
-    border: 1px solid rgba(246, 241, 234, 0.18);
+    align-items: flex-end;
+    gap: 2.75rem;
     opacity: 0;
     pointer-events: none;
-    transition: opacity 0.4s ease;
+    transition: opacity 0.5s ease;
   }
 
   .chapters.show {
@@ -312,30 +308,81 @@ const ringText = 'ADONIS MEDROCILLO · WEB DEVELOPER · LANDING PAGES · WEBSITE
     pointer-events: auto;
   }
 
+  /* Ang nipis nga linya sa likod sang dots */
+  .orbit-line {
+    position: absolute;
+    top: 6px;
+    bottom: 6px;
+    right: 5px;
+    width: 1px;
+    background: rgba(246, 241, 234, 0.18);
+  }
+
+  /* Nagapuno sang orange samtang nagascroll */
+  .orbit-fill {
+    position: absolute;
+    inset: 0;
+    background: var(--orange);
+    transform-origin: top;
+    transform: scaleY(var(--chap-progress, 0));
+  }
+
   .chapters a {
+    position: relative;
     display: flex;
-    align-items: baseline;
-    gap: 0.5rem;
-    padding: 0.4rem 0.7rem;
-    border-radius: 12px;
-    font-size: 0.8rem;
-    color: var(--on-dark-soft);
+    align-items: center;
+    gap: 0.85rem;
     text-decoration: none;
-    transition: color 0.3s, background 0.3s;
   }
 
-  .chapters a span {
-    font-size: 0.7rem;
-    font-weight: 700;
-    opacity: 0.7;
+  .dot {
+    order: 2;
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(246, 241, 234, 0.55);
+    background: var(--ink);
+    transition: transform 0.3s ease, background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
   }
 
-  .chapters a:hover {
-    background: rgba(246, 241, 234, 0.08);
+  .label {
+    order: 1;
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 1rem;
+    color: var(--on-dark-soft);
+    white-space: nowrap;
+    text-shadow: 0 2px 12px rgba(28, 11, 16, 0.9);
+    opacity: 0;
+    transform: translateX(6px);
+    transition: opacity 0.3s ease, transform 0.3s ease;
   }
 
-  .chapters a.active {
-    color: var(--orange);
+  /* Ang label makita lang sa active, or kung i-hover */
+  .chapters a:hover .label,
+  .chapters a:focus-visible .label,
+  .chapters a.active .label {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  .chapters a.active .label {
+    color: var(--cream);
+  }
+
+  .chapters a.active .dot {
+    background: var(--orange);
+    border-color: var(--orange);
+    transform: scale(1.25);
+    box-shadow: 0 0 0 5px rgba(242, 107, 31, 0.18);
+  }
+
+  .chapters a:focus-visible {
+    outline: none;
+  }
+
+  .chapters a:focus-visible .dot {
+    box-shadow: 0 0 0 3px var(--orange);
   }
 
   /* ---------- Story section ---------- */
@@ -504,12 +551,6 @@ const ringText = 'ADONIS MEDROCILLO · WEB DEVELOPER · LANDING PAGES · WEBSITE
     margin-bottom: 2.5rem;
   }
 
-  h2 em {
-    font-style: italic;
-    font-weight: 500;
-    color: var(--orange);
-  }
-
   .carousel {
     --card-w: clamp(220px, 26vw, 300px);
     --card-h: calc(var(--card-w) * 1.25);
@@ -659,7 +700,6 @@ const ringText = 'ADONIS MEDROCILLO · WEB DEVELOPER · LANDING PAGES · WEBSITE
     }
 
     .big-line {
-      gap: calc(100vw * 0.56);
       filter: none;
     }
 
@@ -1004,26 +1044,33 @@ const ringText = 'ADONIS MEDROCILLO · WEB DEVELOPER · LANDING PAGES · WEBSITE
 
       // ----- Story captions -----
       const fade = small ? 0.035 : 0.025;
+      let captionMax = 0;
       for (const c of captions) {
         const o = Math.min(clamp((p2 - c.a) / fade), clamp((c.b - p2) / fade));
         c.el.style.setProperty('--o', o.toFixed(3));
+        captionMax = Math.max(captionMax, o);
       }
 
       const bigO = clamp((p2 - 0.86) / 0.04) * (1 - clamp(p3 / 0.35));
       bigLine.style.setProperty('--o', bigO.toFixed(3));
       bigLine.style.setProperty('--gap', `${(pSize + 32).toFixed(0)}px`);
 
-      // ----- Keep scrolling hint: hindi makita samtang nagalupok -----
+      // ----- Keep scrolling hint: hindi makita samtang nagalupok or may caption -----
       const inStory = storyRect.top <= 0 && storyRect.bottom > vh;
       const browsingCarousel = p2 > 0.45 && p2 < 0.72;
       const bursting = (p2 > 0.15 && p2 < 0.42) || (bt > 0 && bt < 1);
-      hint.classList.toggle('show', inStory && !browsingCarousel && !bursting && time - lastScroll > 2000);
+      const captionShowing = captionMax > 0.05 || bigO > 0.05;
+      hint.classList.toggle(
+        'show',
+        inStory && !browsingCarousel && !bursting && !captionShowing && time - lastScroll > 2000
+      );
 
-      // ----- Chapters (desktop) -----
+      // ----- Chapters (desktop): orbit line -----
       const showChapters = p1 > 0.6 && p3 < 0.5;
       chapters.classList.toggle('show', showChapters);
       const active = p2 < 0.3 ? 0 : p2 < 0.8 ? 1 : 2;
       chapterLinks.forEach((link, i) => link.classList.toggle('active', i === active));
+      chapters.style.setProperty('--chap-progress', clamp(p2 / 0.85).toFixed(3));
 
       // ----- Progress bar sa nav (phone) -----
       const endY = about.offsetTop;
