@@ -534,6 +534,7 @@ const ringText = 'ADONIS MEDROCILLO · WEB DEVELOPER · LANDING PAGES · WEBSITE
     position: relative;
     z-index: 3;
     width: 100%;
+    padding-top: 3rem;
     text-align: center;
     opacity: var(--reveal, 0);
     transform:
@@ -552,7 +553,7 @@ const ringText = 'ADONIS MEDROCILLO · WEB DEVELOPER · LANDING PAGES · WEBSITE
   }
 
   .carousel {
-    --card-w: clamp(220px, 26vw, 300px);
+    --card-w: min(clamp(220px, 26vw, 300px), 40vh);
     --card-h: calc(var(--card-w) * 1.25);
     height: calc(var(--card-h) + 40px);
     perspective: 1400px;
