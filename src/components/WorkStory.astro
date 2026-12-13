@@ -2,14 +2,22 @@
 import { Image } from 'astro:assets';
 import photo from '../assets/AM.png';
 
+// Screenshots sang projects
+import trustImg from '../assets/projects/trust-encompass.webp';
+import groupImg from '../assets/projects/encompass-group.webp';
+import consultImg from '../assets/projects/consult-encompass.webp';
+import vipImg from '../assets/projects/vip.webp';
+import gillisImg from '../assets/projects/gillis.webp';
+import opticalImg from '../assets/projects/optical.webp';
+
 // Ang listahan sang projects. Diri lang i-edit kung gusto mo magdugang or mag-ilis.
 const projects = [
-  { title: 'Trust Encompass', tag: 'Website rebuild', url: 'https://www.trustencompass.com/', color: '#6B1F2E' },
-  { title: 'Encompass Group', tag: 'Rebuild and content', url: 'https://encompass-group.com/', color: '#1F6F6B' },
-  { title: 'Consult Encompass', tag: 'Rebuild and content', url: 'https://consultencompass.com/', color: '#8A330A' },
-  { title: 'Lead Finder', tag: 'Prospecting app', url: '#work', color: '#3A1520' },
-  { title: 'Gillis Insurance', tag: 'Partner landing page', url: 'https://encompass-group.com/gillis/', color: '#4A1622' },
-  { title: 'Optical practices', tag: 'Lead-gen landing page', url: 'https://optical.consultencompass.com/', color: '#174F4C' },
+  { title: 'Trust Encompass', tag: 'Website rebuild', url: 'https://www.trustencompass.com/', color: '#6B1F2E', image: trustImg },
+  { title: 'Encompass Group', tag: 'Rebuild and content', url: 'https://encompass-group.com/', color: '#1F6F6B', image: groupImg },
+  { title: 'Consult Encompass', tag: 'Rebuild and content', url: 'https://consultencompass.com/', color: '#8A330A', image: consultImg },
+  { title: 'Business Owners Night', tag: 'Event landing page', url: 'https://vip.consultencompass.com/', color: '#3A1520', image: vipImg },
+  { title: 'Gillis Insurance', tag: 'Partner landing page', url: 'https://encompass-group.com/gillis/', color: '#4A1622', image: gillisImg },
+  { title: 'Optical practices', tag: 'Lead-gen landing page', url: 'https://optical.consultencompass.com/', color: '#174F4C', image: opticalImg },
 ];
 
 const ringText = 'ADONIS MEDROCILLO · WEB DEVELOPER · LANDING PAGES · WEBSITES ·';
@@ -103,7 +111,9 @@ const ringText = 'ADONIS MEDROCILLO · WEB DEVELOPER · LANDING PAGES · WEBSITE
               rel="noopener"
               style={`--i: ${i}; --c: ${p.color}`}
             >
-              <span class="card-shot" aria-hidden="true"></span>
+              <span class="card-shot" aria-hidden="true">
+                <Image src={p.image} alt="" widths={[400, 800]} sizes="(max-width: 800px) 62vw, 300px" />
+              </span>
               <span class="card-tag">{p.tag}</span>
               <span class="card-title">{p.title}</span>
               <span class="card-link">View live ↗</span>
@@ -558,6 +568,15 @@ const ringText = 'ADONIS MEDROCILLO · WEB DEVELOPER · LANDING PAGES · WEBSITE
     border-radius: 12px;
     background: rgba(246, 241, 234, 0.08);
     border: 1px solid rgba(246, 241, 234, 0.12);
+    overflow: hidden;
+  }
+
+  .card-shot :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+    display: block;
   }
 
   .card-tag {
