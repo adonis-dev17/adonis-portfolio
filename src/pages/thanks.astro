@@ -1,0 +1,48 @@
+---
+import '@fontsource-variable/fraunces';
+import '../styles/global.css';
+---
+
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<link rel="icon" href="/favicon.ico" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+		<meta name="theme-color" content="#2A0D14" />
+		<meta name="robots" content="noindex" />
+		<title>Thanks | Adonis Medrocillo</title>
+	</head>
+	<body class="section-dark">
+		<main class="container thanks">
+			<h1>Thanks, got it.</h1>
+			<p>Your message is in my inbox. I’ll reply as soon as I can.</p>
+			<a href="/" class="btn btn-primary">Back to the site</a>
+		</main>
+	</body>
+</html>
+
+<style>
+	body {
+		min-height: 100vh;
+		min-height: 100svh;
+	}
+
+	.thanks {
+		min-height: 100vh;
+		min-height: 100svh;
+		display: flex;
+		flex-direction: column;
+		justify-content: center;
+		align-items: flex-start;
+		gap: 1.25rem;
+	}
+
+	h1 {
+		font-size: clamp(2.25rem, 6vw, 4rem);
+	}
+
+	p {
+		font-size: 1.125rem;
+		color: var(--on-dark-soft);
+	}
+</style>

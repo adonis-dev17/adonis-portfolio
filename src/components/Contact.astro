@@ -1,0 +1,254 @@
+---
+// Ilisan diri kung may bag-o nga links
+const email = 'adonis.dev17@gmail.com';
+const calLink = 'https://cal.com/adonismedrocillo/15min'; // TODO: ilisan pag may Cal.com ka na
+const linkedin = 'https://www.linkedin.com/in/adonismedrocillo';
+const year = new Date().getFullYear();
+---
+
+<section id="contact" class="contact section-dark">
+  <div class="container">
+    <header class="contact-head">
+      <h2>Tell me what your customers keep asking.</h2>
+      <p class="lead">Pick whatever’s easiest for you.</p>
+    </header>
+
+    <div class="options">
+      <!-- 1. Contact form (Netlify Forms) -->
+      <div class="card form-card">
+        <span class="num">1</span>
+        <h3>Send a message</h3>
+        <p class="hint">Short form, straight to my inbox.</p>
+
+        <form
+          name="contact"
+          method="POST"
+          action="/thanks/"
+          data-netlify="true"
+          netlify-honeypot="bot-field"
+        >
+          <input type="hidden" name="form-name" value="contact" />
+          <p class="hidden">
+            <label>Leave this empty: <input name="bot-field" /></label>
+          </p>
+
+          <label>
+            Your name
+            <input type="text" name="name" autocomplete="name" required />
+          </label>
+
+          <label>
+            Email
+            <input type="email" name="email" autocomplete="email" required />
+          </label>
+
+          <label>
+            What do you need?
+            <textarea
+              name="message"
+              rows="4"
+              required
+              placeholder="A new website, a landing page, a rebuild…"
+            ></textarea>
+          </label>
+
+          <button class="btn btn-primary" type="submit">Send message</button>
+        </form>
+      </div>
+
+      <div class="side">
+        <!-- 2. Book a call -->
+        <a class="card link-card" href={calLink} target="_blank" rel="noopener">
+          <span class="num">2</span>
+          <h3>Book a 15-minute call</h3>
+          <p class="hint">Video call, scheduled in your time zone. I’m available US afternoons.</p>
+          <span class="go">Pick a time ↗</span>
+        </a>
+
+        <!-- 3. Email -->
+        <a class="card link-card" href={`mailto:${email}`}>
+          <span class="num">3</span>
+          <h3>Email me directly</h3>
+          <p class="hint">{email}</p>
+          <span class="go">Write an email →</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer container">
+    <span>© {year} Adonis Medrocillo</span>
+    <a href={linkedin} target="_blank" rel="noopener">LinkedIn ↗</a>
+  </footer>
+</section>
+
+<style>
+  .contact {
+    position: relative;
+    padding: 7rem 0 2rem;
+  }
+
+  .contact-head {
+    max-width: 40rem;
+    margin-bottom: 3rem;
+  }
+
+  h2 {
+    font-size: clamp(2rem, 4.5vw, 3.25rem);
+    margin-bottom: 0.75rem;
+  }
+
+  .lead {
+    font-size: 1.125rem;
+    color: var(--on-dark-soft);
+  }
+
+  .options {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 1.25rem;
+  }
+
+  .side {
+    display: grid;
+    gap: 1.25rem;
+  }
+
+  .card {
+    position: relative;
+    display: block;
+    padding: 1.75rem;
+    border-radius: 20px;
+    background: rgba(246, 241, 234, 0.05);
+    border: 1px solid rgba(246, 241, 234, 0.12);
+    color: var(--cream);
+    text-decoration: none;
+  }
+
+  .num {
+    display: inline-grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    margin-bottom: 1rem;
+    border-radius: 50%;
+    background: var(--orange);
+    color: var(--ink);
+    font-weight: 700;
+    font-size: 0.9rem;
+  }
+
+  h3 {
+    font-size: 1.5rem;
+    margin-bottom: 0.35rem;
+  }
+
+  .hint {
+    color: var(--on-dark-soft);
+    margin-bottom: 1.25rem;
+  }
+
+  .link-card {
+    transition: background 0.2s, border-color 0.2s, transform 0.2s;
+  }
+
+  .link-card:hover {
+    background: rgba(246, 241, 234, 0.09);
+    border-color: rgba(242, 107, 31, 0.5);
+    transform: translateY(-2px);
+  }
+
+  .link-card:focus-visible {
+    outline: 2px solid var(--orange);
+    outline-offset: 3px;
+  }
+
+  .go {
+    color: var(--orange);
+    font-weight: 600;
+  }
+
+  /* ---------- Form ---------- */
+  form {
+    display: grid;
+    gap: 1rem;
+  }
+
+  label {
+    display: grid;
+    gap: 0.4rem;
+    font-size: 0.9rem;
+    color: var(--on-dark-soft);
+  }
+
+  input,
+  textarea {
+    font: inherit;
+    font-size: 1rem; /* 16px para hindi mag-zoom ang iPhone */
+    color: var(--cream);
+    background: rgba(28, 11, 16, 0.5);
+    border: 1px solid rgba(246, 241, 234, 0.18);
+    border-radius: 12px;
+    padding: 0.8rem 1rem;
+  }
+
+  textarea {
+    resize: vertical;
+    min-height: 7rem;
+  }
+
+  input::placeholder,
+  textarea::placeholder {
+    color: rgba(217, 197, 201, 0.5);
+  }
+
+  input:focus,
+  textarea:focus {
+    outline: 2px solid var(--orange);
+    outline-offset: 1px;
+    border-color: transparent;
+  }
+
+  form .btn {
+    justify-self: start;
+  }
+
+  /* Spam trap: tago sa tawo, pero makita sang bots */
+  .hidden {
+    position: absolute;
+    left: -9999px;
+  }
+
+  /* ---------- Footer ---------- */
+  .footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 6rem;
+    padding-top: 1.5rem;
+    padding-bottom: calc(1.5rem + env(safe-area-inset-bottom, 0px));
+    border-top: 1px solid rgba(246, 241, 234, 0.12);
+    font-size: 0.9rem;
+    color: var(--on-dark-soft);
+  }
+
+  .footer a {
+    color: var(--cream);
+    text-decoration: none;
+  }
+
+  .footer a:hover {
+    color: var(--orange);
+  }
+
+  @media (max-width: 800px) {
+    .contact {
+      padding: 5rem 0 1.5rem;
+    }
+
+    .options {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
