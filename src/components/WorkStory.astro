@@ -904,9 +904,10 @@ const ringText = 'ADONIS MEDROCILLO · WEB DEVELOPER · LANDING PAGES · WEBSITE
       const ecl = easeInOut(cl);
 
       // ----- Blob -----
-      const startSize = small ? vw * 0.9 : Math.min(Math.max(vw * 0.44, 300), 620);
-      const startX = small ? vw * 0.9 : vw * 1.06 - startSize / 2;
-      const startY = small ? vh * 0.06 + startSize / 2 : vh * 0.5;
+      // Phone: mas gamay kag naka-tuo nga ibabaw, para hindi matupang sa text
+      const startSize = small ? vw * 0.72 : Math.min(Math.max(vw * 0.44, 300), 620);
+      const startX = small ? vw * 0.92 : vw * 1.06 - startSize / 2;
+      const startY = small ? startSize * 0.22 : vh * 0.5;
       const midSize = Math.min(vw, vh) * (small ? 0.55 : 0.5);
       const e1 = easeInOut(p1);
 
