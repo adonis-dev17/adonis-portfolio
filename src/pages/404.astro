@@ -1,0 +1,92 @@
+---
+import '@fontsource-variable/fraunces';
+import '@fontsource-variable/fraunces/wght-italic.css';
+import '../styles/global.css';
+---
+
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+		<meta name="theme-color" content="#2A0D14" />
+		<meta name="robots" content="noindex" />
+		<title>Page not found | Adonis Medrocillo</title>
+	</head>
+	<body class="section-dark">
+		<main class="container lost">
+			<div class="orb" aria-hidden="true"></div>
+			<p class="code">404</p>
+			<h1>This page drifted out of orbit.</h1>
+			<p class="lead">The link might be old or mistyped. Everything else is right where you left it.</p>
+			<a href="/" class="btn btn-primary">Back to the site</a>
+		</main>
+	</body>
+</html>
+
+<style>
+	.lost {
+		position: relative;
+		min-height: 100vh;
+		min-height: 100svh;
+		display: flex;
+		flex-direction: column;
+		justify-content: center;
+		align-items: flex-start;
+		gap: 1rem;
+		overflow: hidden;
+	}
+
+	.orb {
+		position: absolute;
+		right: -10%;
+		top: 15%;
+		width: clamp(200px, 35vw, 420px);
+		aspect-ratio: 1;
+		border-radius: 50%;
+		background:
+			radial-gradient(circle at 32% 28%, rgba(255, 244, 232, 0.9) 0%, rgba(255, 214, 176, 0.5) 8%, rgba(255, 170, 110, 0) 26%),
+			radial-gradient(circle at 65% 75%, rgba(42, 13, 20, 0.55), transparent 50%),
+			radial-gradient(circle at 40% 35%, #FF9A52 0%, #F26B1F 40%, #C2500F 75%, #8A330A 100%);
+		box-shadow: 0 40px 100px rgba(0, 0, 0, 0.45);
+		opacity: 0.85;
+		z-index: 0;
+	}
+
+	.code,
+	h1,
+	.lead,
+	.btn {
+		position: relative;
+		z-index: 1;
+	}
+
+	.code {
+		font-size: 0.85rem;
+		font-weight: 700;
+		letter-spacing: 0.2em;
+		color: var(--orange);
+	}
+
+	h1 {
+		font-size: clamp(2.25rem, 6vw, 4rem);
+		max-width: 14ch;
+	}
+
+	.lead {
+		font-size: 1.125rem;
+		color: var(--on-dark-soft);
+		max-width: 32rem;
+		margin-bottom: 0.75rem;
+	}
+
+	@media (max-width: 800px) {
+		.orb {
+			right: -30%;
+			top: 6%;
+			width: 70vw;
+			opacity: 0.6;
+		}
+	}
+</style>
