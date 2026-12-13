@@ -53,6 +53,9 @@ const year = new Date().getFullYear();
           </label>
 
           <button class="btn btn-primary" type="submit">Send message</button>
+          <p class="form-note">
+            I’ll only use your details to reply to you. See my <a href="/privacy/">privacy policy</a>.
+          </p>
         </form>
       </div>
 
@@ -78,7 +81,11 @@ const year = new Date().getFullYear();
 
   <footer class="footer container">
     <span>© {year} Adonis Medrocillo</span>
-    <a href={linkedin} target="_blank" rel="noopener">LinkedIn ↗</a>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="/privacy/">Privacy</a>
+      <a href={linkedin} target="_blank" rel="noopener">LinkedIn ↗</a>
+    </nav>
+    <p class="footer-note">Client work shown with permission. All trademarks belong to their respective owners.</p>
   </footer>
 </section>
 
@@ -240,6 +247,26 @@ const year = new Date().getFullYear();
 
   .footer a:hover {
     color: var(--orange);
+  }
+
+  .footer-links {
+    display: flex;
+    gap: 1.25rem;
+  }
+
+  .footer-note {
+    flex-basis: 100%;
+    font-size: 0.8rem;
+    opacity: 0.7;
+  }
+
+  .form-note {
+    font-size: 0.85rem;
+    color: var(--on-dark-soft);
+  }
+
+  .form-note a {
+    color: var(--cream);
   }
 
   @media (max-width: 800px) {

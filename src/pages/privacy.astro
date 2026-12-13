@@ -1,0 +1,183 @@
+---
+import '@fontsource-variable/fraunces';
+import '../styles/global.css';
+
+const email = 'adonis.dev17@gmail.com';
+const updated = 'December 13, 2026';
+---
+
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+		<meta name="theme-color" content="#F6F1EA" />
+		<meta name="description" content="How Adonis Medrocillo collects, uses, and protects your information." />
+		<title>Privacy Policy | Adonis Medrocillo</title>
+	</head>
+	<body class="section-light">
+		<main class="container policy">
+			<a href="/" class="back">← Back to the site</a>
+
+			<h1>Privacy Policy</h1>
+			<p class="updated">Last updated: {updated}</p>
+
+			<p>
+				This website is run by Adonis Medrocillo (“I”, “me”), a web developer based in the
+				Philippines. This policy explains what information I collect through this site, why,
+				and what you can do about it. I keep it short because I collect very little.
+			</p>
+
+			<h2>What I collect</h2>
+			<p><strong>When you send a message through the contact form</strong>, I receive your name, your email address, and whatever you write in the message.</p>
+			<p><strong>When you book a call</strong>, the booking service collects your name, email address, the time you pick, your time zone, and any notes you add.</p>
+			<p><strong>When you email me directly</strong>, I receive your email address and anything you include.</p>
+			<p>
+				<strong>When you visit the site</strong>, my hosting provider may automatically process basic
+				technical data, such as your IP address and browser type, to deliver the site and keep it secure.
+				I don’t use this data to identify you.
+			</p>
+
+			<h2>What I don’t do</h2>
+			<ul>
+				<li>I don’t use analytics or tracking tools on this site.</li>
+				<li>I don’t use cookies for tracking or advertising.</li>
+				<li>I don’t sell, rent, or trade your information, and I don’t share it for advertising.</li>
+				<li>I don’t add you to a mailing list.</li>
+			</ul>
+
+			<h2>How I use your information</h2>
+			<p>
+				Only to reply to you, to schedule and hold calls you book, and, if we work together, to
+				discuss and deliver your project.
+			</p>
+
+			<h2>Services that handle your information</h2>
+			<p>I use a few trusted services to run this site. Each has its own privacy policy:</p>
+			<ul>
+				<li><strong>Netlify</strong> hosts this website and receives contact form messages.</li>
+				<li><strong>Cal.com</strong> handles call bookings.</li>
+				<li><strong>Google</strong> (Gmail, Google Calendar, and Google Meet) is where I receive messages and hold video calls.</li>
+			</ul>
+			<p>
+				These providers may store information on servers outside your country, including in the
+				United States. I work from the Philippines, so your information will also be accessed there.
+			</p>
+
+			<h2>How long I keep it</h2>
+			<p>
+				I keep messages and booking details for as long as I need them to reply to you and, if we
+				work together, for my business records. I delete inquiries that don’t lead to a project
+				within two years. You can ask me to delete your information sooner at any time.
+			</p>
+
+			<h2>Your choices and rights</h2>
+			<p>
+				You can ask me to show you the information I have about you, correct it, or delete it.
+				Email me at <a href={`mailto:${email}`}>{email}</a>, and I’ll respond within 30 days.
+				I may need to confirm it’s really you before making changes.
+			</p>
+			<p>
+				If you’re not happy with how I handled your information, please contact me first.
+				You can also contact the privacy regulator where you live, such as the Office of the
+				Australian Information Commissioner in Australia or the National Privacy Commission in
+				the Philippines.
+			</p>
+
+			<h2>Do Not Track and privacy signals</h2>
+			<p>
+				Because this site doesn’t track you across websites, it doesn’t respond differently to
+				“Do Not Track” or Global Privacy Control signals. No third parties collect information
+				about your browsing on other sites through this site.
+			</p>
+
+			<h2>Security</h2>
+			<p>
+				The site uses HTTPS, and I use reputable providers to store your information. No method of
+				sending or storing data online is completely secure, but I take reasonable steps to protect it.
+			</p>
+
+			<h2>Children</h2>
+			<p>
+				This site is meant for businesses and isn’t directed to children. I don’t knowingly collect
+				information from anyone under 16. If you believe a child has sent me information, email me
+				and I’ll delete it.
+			</p>
+
+			<h2>Changes to this policy</h2>
+			<p>
+				If I change this policy, I’ll update the date at the top of this page. If a change affects
+				how I use information I already have, I’ll contact the people affected by email.
+			</p>
+
+			<h2>Contact</h2>
+			<p>
+				Questions about this policy? Email <a href={`mailto:${email}`}>{email}</a>.
+			</p>
+		</main>
+	</body>
+</html>
+
+<style>
+	.policy {
+		max-width: 44rem;
+		padding-top: 4rem;
+		padding-bottom: 6rem;
+	}
+
+	.back {
+		display: inline-block;
+		margin-bottom: 2.5rem;
+		color: var(--burgundy);
+		text-decoration: none;
+		font-weight: 600;
+	}
+
+	.back:hover {
+		color: #C2500F;
+	}
+
+	h1 {
+		font-size: clamp(2.25rem, 6vw, 3.5rem);
+		margin-bottom: 0.5rem;
+	}
+
+	.updated {
+		color: var(--text-soft);
+		font-size: 0.95rem;
+		margin-bottom: 2rem;
+	}
+
+	h2 {
+		font-size: 1.5rem;
+		margin: 2.5rem 0 0.75rem;
+	}
+
+	p,
+	li {
+		color: var(--text-soft);
+		font-size: 1.05rem;
+	}
+
+	p {
+		margin-bottom: 1rem;
+	}
+
+	ul {
+		padding-left: 1.25rem;
+		margin-bottom: 1rem;
+	}
+
+	li {
+		margin-bottom: 0.4rem;
+	}
+
+	strong {
+		color: var(--text);
+	}
+
+	a {
+		color: var(--burgundy);
+	}
+</style>
