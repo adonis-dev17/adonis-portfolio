@@ -951,7 +951,7 @@ const ringText = 'ADONIS MEDROCILLO · WEB DEVELOPER · LANDING PAGES · WEBSITE
       hint.classList.toggle('show', inStory && !browsingCarousel && time - lastScroll > 2000);
 
       // ----- Chapters (desktop) -----
-      const showChapters = p1 > 0.6 && aboutRect.bottom > vh * 0.6;
+      const showChapters = p1 > 0.6 && p3 < 0.5;
       chapters.classList.toggle('show', showChapters);
       const active = p2 < 0.3 ? 0 : p2 < 0.8 ? 1 : 2;
       chapterLinks.forEach((link, i) => link.classList.toggle('active', i === active));
